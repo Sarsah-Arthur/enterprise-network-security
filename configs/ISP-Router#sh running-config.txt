@@ -1,0 +1,103 @@
+ISP-Router#sh running-config 
+Building configuration...
+
+Current configuration : 1157 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ISP-Router
+!
+!
+!
+enable secret 5 $1$mERr$nJLEiAOa4ORlcY4zTz5tn/
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524B8Q9-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description Connection to HQ-Router
+ ip address 10.0.13.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description Connection to Branch-Router
+ ip address 10.0.23.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.13.0 0.0.0.3 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+ network 192.168.199.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C"Unauthorized Access is Prohibited"^C
+!
+!
+!
+!
+line con 0
+ password 7 08221D1B0A49
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 08221D1B0A49
+ login
+line vty 5 15
+ password 7 08221D1B0A49
+ login
+!
+!
+!
+end
