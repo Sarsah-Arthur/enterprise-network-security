@@ -1,4 +1,4 @@
-\# Enterprise Network Design using VLANs, Router-on-a-Stick and OSPF
+\# Enterprise Network Design using VLANs, Router-on-a-Stick, OSPF, DHCP, NAT, and Security Hardening
 
 
 
@@ -10,7 +10,7 @@ This project simulates a small enterprise network consisting of a Headquarters s
 
 
 
-The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, OSPF dynamic routing, WAN connectivity, and centralized management networks.
+The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, OSPF dynamic routing, WAN connectivity, centralized management networks, DHCP services, NAT overload for simulated internet access, ACLs for guest isolation, and enterprise-grade switch security.
 
 
 
@@ -37,6 +37,16 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 \- Layer 2 Switching
 
 \- Inter-VLAN Routing
+
+\- DHCP
+
+\- NAT Overload (PAT)
+
+\- Access Control Lists (ACLs)
+
+\- Port Security
+
+\- SSH Remote Management
 
 
 
@@ -76,6 +86,16 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 
 | 99 | Management |
 
+| 60 | Branch IT |
+
+| 70 | Branch HR |
+
+| 80 | Branch Finance |
+
+| 90 | Branch Admin |
+
+| 100 | Branch Guest |
+
 
 
 \---
@@ -95,6 +115,8 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 \- Router-on-a-Stick configuration
 
 \- Inter-VLAN routing
+
+\- DHCP pools for all VLANs
 
 
 
@@ -130,6 +152,46 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 
 
 
+\### Internet Simulation
+
+
+
+\- NAT overload (PAT) on HQ and Branch routers
+
+\- Guest VLANs permitted internet access via NAT
+
+
+
+\### Security Hardening
+
+
+
+\- ACLs applied to Guest VLANs (HQ VLAN 50, Branch VLAN 100)  
+
+&#x20; - Deny access to internal enterprise VLANs  
+
+&#x20; - Permit internet access only
+
+\- Switch port-security  
+
+&#x20; - Sticky MAC learning  
+
+&#x20; - Maximum device limits  
+
+&#x20; - Restrict violation mode
+
+\- SSH-only remote management  
+
+&#x20; - RSA key generation  
+
+&#x20; - Local user authentication  
+
+&#x20; - Telnet disabled
+
+\- Disabled unused switch ports
+
+
+
 \---
 
 
@@ -141,6 +203,8 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 \### Local LAN
 
 
+
+\- PCs receive IP addresses via DHCP.
 
 \- PCs can reach their default gateways.
 
@@ -168,13 +232,29 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 
 
 
-\### Management Plane
+\### Internet Simulation
 
 
 
-\- Management VLAN reachable between sites.
+\- NAT translations visible with `show ip nat translations`.
 
-\- Switch management interfaces accessible remotely.
+\- Guest VLAN hosts can reach ISP/public IPs.
+
+\- Guest VLAN hosts cannot reach internal VLANs.
+
+
+
+\### Security
+
+
+
+\- ACL deny counters increment when Guest hosts attempt internal access.
+
+\- Port-security restricts unauthorized devices.
+
+\- SSH login successful; Telnet blocked.
+
+\- Unused ports administratively shut down.
 
 
 
@@ -198,7 +278,21 @@ The design implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, O
 
 \- Inter-VLAN Routing
 
+\- DHCP Configuration
+
+\- NAT Overload (PAT)
+
+\- ACL Implementation
+
+\- Switch Port-Security
+
+\- SSH Configuration
+
 \- Network Troubleshooting
 
 \- WAN Connectivity
+
+\- Security Hardening
+
+
 

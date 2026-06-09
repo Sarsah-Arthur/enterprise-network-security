@@ -1,7 +1,7 @@
-HQ-Router#sh running-config 
+HQ-Router#sh run
 Building configuration...
 
-Current configuration : 2180 bytes
+Current configuration : 3945 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -15,7 +15,37 @@ hostname HQ-Router
 enable secret 5 $1$mERr$nJLEiAOa4ORlcY4zTz5tn/
 !
 !
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+ip dhcp excluded-address 192.168.40.1 192.168.40.10
+ip dhcp excluded-address 192.168.50.1 192.168.50.10
+ip dhcp excluded-address 192.168.99.1 192.168.99.10
 !
+ip dhcp pool VLAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN40
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN50
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN99
+ network 192.168.99.0 255.255.255.0
+ default-router 192.168.99.1
+ dns-server 8.8.8.8
 !
 !
 !
@@ -50,6 +80,7 @@ spanning-tree mode pvst
 interface GigabitEthernet0/0
  description Connection to ISP-Router
  ip address 10.0.13.1 255.255.255.252
+ ip nat outside
  duplex auto
  speed auto
 !
@@ -63,31 +94,38 @@ interface GigabitEthernet0/1.10
  description Gateway for vlan10
  encapsulation dot1Q 10
  ip address 192.168.10.1 255.255.255.0
+ ip nat inside
 !
 interface GigabitEthernet0/1.20
  description Gateway for vlan20
  encapsulation dot1Q 20
  ip address 192.168.20.1 255.255.255.0
+ ip nat inside
 !
 interface GigabitEthernet0/1.30
  description Gateway for vlan30
  encapsulation dot1Q 30
  ip address 192.168.30.1 255.255.255.0
+ ip nat inside
 !
 interface GigabitEthernet0/1.40
  description Gateway for vlan40
  encapsulation dot1Q 40
  ip address 192.168.40.1 255.255.255.0
+ ip nat inside
 !
 interface GigabitEthernet0/1.50
  description Gateway for vlan50
  encapsulation dot1Q 50
  ip address 192.168.50.1 255.255.255.0
+ ip nat inside
+ ip access-group RESTRICT_GUEST in
 !
 interface GigabitEthernet0/1.99
  description Management Gateway
  encapsulation dot1Q 99
  ip address 192.168.99.1 255.255.255.0
+ ip nat inside
 !
 interface GigabitEthernet0/2
  no ip address
@@ -111,11 +149,25 @@ router ospf 1
  network 192.168.50.0 0.0.0.255 area 0
  network 192.168.99.0 0.0.0.255 area 0
 !
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
 ip classless
 !
 ip flow-export version 9
 !
 !
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+access-list 1 permit 192.168.30.0 0.0.0.255
+access-list 1 permit 192.168.40.0 0.0.0.255
+access-list 1 permit 192.168.50.0 0.0.0.255
+access-list 1 permit 192.168.99.0 0.0.0.255
+ip access-list extended RESTRICT_GUEST
+ deny ip 192.168.50.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.20.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.30.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.99.0 0.0.0.255
+ permit ip 192.168.50.0 0.0.0.255 any
 !
 banner motd ^C"Unauthorized Access is Prohibited"^C
 !

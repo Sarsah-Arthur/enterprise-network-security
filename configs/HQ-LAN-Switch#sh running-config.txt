@@ -1,7 +1,9 @@
-HQ-LAN-Switch#sh running-config 
+HQ-LAN-Switch>en
+Password: 
+HQ-LAN-Switch#sh run
 Building configuration...
 
-Current configuration : 1728 bytes
+Current configuration : 3630 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -14,7 +16,11 @@ enable secret 5 $1$mERr$nJLEiAOa4ORlcY4zTz5tn/
 !
 !
 !
+ip ssh version 2
 no ip domain-lookup
+ip domain-name ccna.com
+!
+username Admin secret 5 $1$mERr$CMXUdYEd87l44eCVe8x6c.
 !
 !
 !
@@ -24,66 +30,126 @@ spanning-tree extend system-id
 interface FastEthernet0/1
  switchport access vlan 10
  switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
 !
 interface FastEthernet0/2
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
 !
 interface FastEthernet0/3
  switchport access vlan 30
  switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
 !
 interface FastEthernet0/4
  switchport access vlan 40
  switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
 !
 interface FastEthernet0/5
  switchport access vlan 50
  switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
 !
 interface FastEthernet0/6
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/7
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/8
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/9
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/10
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/11
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/12
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/13
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/14
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/15
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/16
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/17
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/18
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/19
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/20
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/21
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/22
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/23
+ description Administratively Shutdown
+ shutdown
 !
 interface FastEthernet0/24
+ description Administratively Shutdown
+ shutdown
 !
 interface GigabitEthernet0/1
  switchport trunk allowed vlan 10,20,30,40,50,99
  switchport mode trunk
 !
 interface GigabitEthernet0/2
+ description Administratively Shutdown
+ shutdown
 !
 interface Vlan1
  no ip address
@@ -105,12 +171,17 @@ line con 0
 !
 line vty 0 4
  password 7 08221D1B0A49
- login
+ login local
+ transport input ssh
 line vty 5 15
  password 7 08221D1B0A49
- login
+ login local
+ transport input ssh
 !
 !
 !
 !
 end
+
+
+HQ-LAN-Switch#
